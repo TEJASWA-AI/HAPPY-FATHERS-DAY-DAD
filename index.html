@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Happy Father's Day</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS (Animate on Scroll) Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-color: #030712;
+        }
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Elite Matrix Glassmorphism with Glowing Hover Borders */
+        .cyber-panel {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            backdrop-filter: blur(16px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .cyber-panel:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+            transform: translateY(-4px);
+        }
+        /* Custom Keyframe Animations */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.1); }
+        }
+        .bg-glow {
+            animation: pulseGlow 8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen selection:bg-indigo-500 selection:text-white relative">
+
+    <!-- MAXIMUM LEVEL BACKGROUND NODES & GRADIENTS -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-indigo-600/10 rounded-full blur-[140px] bg-glow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-violet-600/10 rounded-full blur-[140px] bg-glow" style="animation-delay: -4s;"></div>
+        <div class="absolute top-1/2 left-1/3 w-[30vw] h-[30vw] bg-emerald-500/5 rounded-full blur-[120px]"></div>
+        <!-- Cyber Grid Overlay -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f29370a_1px,transparent_1px),linear-gradient(to_bottom,#1f29370a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+    </div>
+
+    <!-- HEADER / HUD STATUS BAR -->
+    <nav class="border-b border-slate-900 bg-slate-950/60 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+        <div class="container mx-auto flex justify-between items-center max-w-6xl">
+            <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
+                <span class="font-display font-bold tracking-wider text-sm text-indigo-400"> FOR U DAD </span>
+            </div>
+            <div class="font-display text-xs text-slate-400 tracking-widest bg-slate-900/80 px-3 py-1.5 rounded-md border border-slate-800">
+                SYS TIME: <span id="live-clock" class="text-white font-mono">00:00:00</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative container mx-auto px-6 pt-20 pb-12 text-center max-w-4xl z-10">
+        <div data-aos="fade-down" data-aos-duration="800">
+            <span class="bg-indigo-500/10 text-indigo-400 text-xs font-mono px-3 py-1 rounded-md border border-indigo-500/20 uppercase tracking-widest inline-block mb-6">
+                YOU ARE THE WORLD BEST DAD
+            </span>
+        </div>
+        
+        <h1 data-aos="zoom-in" data-aos-delay="150" data-aos-duration="1000" 
+            class="font-display text-6xl md:text-8xl font-black tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-400 bg-clip-text text-transparent filter drop-shadow-sm">
+            HAPPY FATHER'S DAY!
+        </h1>
+        
+        <p data-aos="fade-up" data-aos-delay="300" data-aos-duration="800" 
+           class="text-slate-400 mt-6 text-xl md:text-2xl font-light max-w-2xl mx-auto leading-relaxed">
+            To the anchor of our family, my ultimate mentor, and the executive engine behind everything I build.
+        </p>
+
+        <!-- SURPRISE CANNON TRIGGER -->
+        <div data-aos="fade-up" data-aos-delay="450" class="mt-10">
+            <button onclick="triggerMaxCelebration()" 
+                    class="font-display group relative bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold tracking-wide px-8 py-4 rounded-xl shadow-lg shadow-indigo-600/20 hover:shadow-indigo-500/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none">
+                <span class="absolute inset-0 w-full h-full rounded-xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                🚀 OVERDRIVE CELEBRATION BLAST
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="container mx-auto px-6 py-6 max-w-6xl relative z-10">
+        
+        <!-- ROW 1: ENHANCED PERSONAL LOGS + STATS -->
+        <div class="grid lg:grid-cols-3 gap-8 items-stretch mb-16">
+            
+            <!-- LEFT: CORE APPRECIATION NOTE -->
+            <div class="lg:col-span-2 cyber-panel p-8 md:p-10 rounded-2xl flex flex-col justify-between" 
+                 data-aos="fade-right" data-aos-duration="900">
+                <div>
+                    <div class="flex items-center gap-3 mb-6 border-b border-slate-800/60 pb-4">
+                        <div class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></div>
+                        <h2 class="font-display text-xl font-bold tracking-wide text-white">A NOTE FOR U</h2>
+                    </div>
+                    <div class="text-slate-300 space-y-5 text-lg leading-relaxed font-light">
+                        <p>
+                            Dad, thank you for being the steady, unbreakable foundation I can lean on. Watching the pure focus, discipline, and hard work you dedicate to your goals sets the absolute benchmark for how I want to step up and handle mine.
+                        </p>
+                        <p>
+                            Whether you're pushing me to lock in and excel in my schoolwork, listening to my complex tech, coding, or engineering projects, or just quietly giving me the structural layout to learn and build things — your belief changes the game.
+                        </p>
+                        <p>
+                            I don't pause to say it enough, but your relentless effort never goes unnoticed. I'm incredibly proud to have you leading the way.
+                        </p>
+                    </div>
+                </div>
+                <div class="border-t border-slate-800/60 pt-6 mt-8 flex justify-between items-center">
+                    <div>
+                        <p class="font-mono text-xs text-slate-500 tracking-widest uppercase">AUTHOR COMPILER</p>
+                        <p class="font-display text-2xl font-bold text-indigo-400 mt-0.5">Tejaswa</p>
+                    </div>
+                    <span class="text-4xl filter drop-shadow-[0_0_10px_rgba(99,102,241,0.5)]">👑</span>
+                </div>
+            </div>
+
+            <!-- RIGHT: LIVE DAD METRICS MODULE -->
+            <div class="cyber-panel p-8 rounded-2xl flex flex-col justify-between bg-gradient-to-b from-indigo-950/20 to-transparent" 
+                 data-aos="fade-left" data-aos-duration="900">
+                <div>
+                    <h3 class="font-display text-lg font-bold text-white mb-6 tracking-wide flex items-center gap-2">
+                        <span>⚡</span> SYSTEM STATUS ARRAYS
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900">
+                            <span class="font-mono text-xs text-slate-500 tracking-widest block">PATIENCE BUFFER</span>
+                            <div class="flex justify-between items-end mt-1">
+                                <span class="font-display text-2xl font-extrabold text-indigo-400">⚡ INFINITE %</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900">
+                            <span class="font-mono text-xs text-slate-500 tracking-widest block">SOLUTION RESOLUTION</span>
+                            <div class="flex justify-between items-end mt-1">
+                                <span class="font-display text-2xl font-extrabold text-emerald-400">CRITICAL / 100%</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900">
+                            <span class="font-mono text-xs text-slate-500 tracking-widest block">MENTORSHIP ARCHETYPE</span>
+                            <div class="flex justify-between items-end mt-1">
+                                <span class="font-display text-2xl font-extrabold text-amber-400">ELITE TIER (GOAT)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-indigo-950/50 border border-indigo-500/20 rounded-xl p-4 mt-6 text-center text-xs font-mono text-indigo-300 tracking-wider uppercase">
+                    🔒 LOCKDOWN STATUS: VERIFIED BEST DAD ON THE GRID
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ROW 2: TERMINAL CONSOLE LOG DISPLAY MODULE (MAX LEVEL ADDITION) -->
+        <section class="mb-16" data-aos="fade-up" data-aos-duration="800">
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl font-mono text-xs md:text-sm">
+                <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                    </div>
+                    <span class="text-slate-500 font-display text-xs tracking-wider">ADMIRATION_LOG_TERMINAL.SH</span>
+                    <span class="text-emerald-400">ONLINE</span>
+                </div>
+                <div class="p-6 space-y-2 text-indigo-300 min-h-[160px] bg-slate-950/90">
+                    <p class="text-slate-500">&gt;&gt; boot --admiration-array</p>
+                    <p class="text-emerald-400">&gt; [SUCCESS] Loaded core parameters: Hard Work, Discipline, Guidance.</p>
+                    <p class="text-slate-400">&gt; [INFO] Analyzing daily metrics... Dad handles pressure perfectly. Zero failure drop-rate detected.</p>
+                    <p class="text-amber-400 animate-pulse">&gt; [LIVE DATA] Son's respect metric reading at maximum structural capacity.</p>
+                    <p class="text-white font-bold mt-4">&gt; Ready for input...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 3: THREE CORE ADMIRATION PILLARS GRID -->
+        <section class="mb-16">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-white tracking-tight">THE CHASSIS PILLARS</h2>
+                <p class="text-slate-400 mt-2 font-mono text-sm tracking-wider uppercase text-indigo-400/80">Lifelong matrices parsed from observing you daily</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <!-- PILLAR 1 -->
+                <div class="cyber-panel p-8 rounded-2xl group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 font-bold text-xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                        ⚡
+                    </div>
+                    <h4 class="font-display text-xl font-bold text-white mb-3">Unbreakable Work Ethic</h4>
+                    <p class="text-slate-400 leading-relaxed font-light text-sm">
+                        You show up and process complex challenges completely unbothered. Seeing how disciplined you are directly inspires me to cut the noise, eliminate excuses, and dominate my own tasks.
+                    </p>
+                </div>
+
+                <!-- PILLAR 2 -->
+                <div class="cyber-panel p-8 rounded-2xl group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 font-bold text-xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                        🧠
+                    </div>
+                    <h4 class="font-display text-xl font-bold text-white mb-3">Calculated Strategy</h4>
+                    <p class="text-slate-400 leading-relaxed font-light text-sm">
+                        Whenever I bring a roadblock to you, you immediately cut down to the core issue and layout a clear structural path to solve it. Your blueprint on dealing with friction is elite.
+                    </p>
+                </div>
+
+                <!-- PILLAR 3 -->
+                <div class="cyber-panel p-8 rounded-2xl group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 font-bold text-xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                        🎯
+                    </div>
+                    <h4 class="font-display text-xl font-bold text-white mb-3">Complete Backing</h4>
+                    <p class="text-slate-400 leading-relaxed font-light text-sm">
+                        Thank you for providing me with the space and support to experiment with complex setups, coding engines, and projects. Having your silent green-light behind my ambitions is pure propellant.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ROW 4: INTERACTIVE DYNAMIC QUOTES DISPLAY MODULE -->
+        <section class="bg-gradient-to-r from-indigo-950/20 via-slate-900/60 to-slate-950 border border-slate-800/80 p-8 md:p-12 rounded-2xl text-center max-w-4xl mx-auto mb-16 shadow-2xl"
+                 data-aos="zoom-in" data-aos-duration="800">
+            <span class="text-4xl block mb-4 filter drop-shadow-md">💬</span>
+            <p id="dad-quote" class="font-display text-xl md:text-2xl italic text-slate-100 font-medium transition-all duration-300 min-h-[60px] flex items-center justify-center">
+                "A true father doesn't just tell you how to live; he lives, and lets you watch him do it."
+            </p>
+            <div class="mt-6 flex justify-center">
+                <button onclick="changeQuote()" 
+                        class="font-mono text-xs bg-slate-900 hover:bg-indigo-900/30 text-indigo-400 hover:text-indigo-300 px-4 py-2 rounded-md border border-indigo-500/20 hover:border-indigo-500/40 transition duration-200">
+                    &gt;&gt; NEXT
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-16 text-xs text-slate-600 border-t border-slate-950 relative z-10 font-mono tracking-widest uppercase">
+        <p>SYSTEM OF TEJASWA • ARCHITECT: TEJASWA</p>
+        <p class="text-slate-700 mt-2">© 2026 Core Engine Configured on Vivobook System hardware.</p>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC AND CELEBRATION ENGINES -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 1. Initializing Animate on Scroll Engine
+        AOS.init({
+            once: true,
+            mirror: false
+        });
+
+        // 2. Realtime HUD Clock Driver
+        function updateClock() {
+            const clockEl = document.getElementById('live-clock');
+            const now = new Date();
+            clockEl.innerText = now.toTimeString().split(' ')[0];
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 3. Multi-Salvo Overdrive Confetti Matrix Function
+        function triggerMaxCelebration() {
+            const duration = 2.5 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                // Left-Flank Cannon
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.7 },
+                    colors: ['#6366f1', '#34d399', '#fbbf24', '#ffffff']
+                });
+                // Right-Flank Cannon
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.7 },
+                    colors: ['#6366f1', '#34d399', '#fbbf24', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // 4. Dynamic Quote Matrix Carousel Array
+        const quotes = [
+            "\"A true father doesn't just tell you how to live; he lives, and lets you watch him do it.\"",
+            "\"Behind every engineering goal and tech stack I build, there is a dad who taught me to focus on the structure first.\"",
+            "\"Real heroes don't wear capes. They work hard all day and still step up to show their sons how to handle life with discipline.\""
+        ];
+        let currentQuoteIndex = 0;
+
+        function changeQuote() {
+            const quoteEl = document.getElementById('dad-quote');
+            quoteEl.style.opacity = 0;
+            quoteEl.style.transform = "scale(0.98)";
+            
+            setTimeout(() => {
+                currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+                quoteEl.innerText = quotes[currentQuoteIndex];
+                quoteEl.style.opacity = 1;
+                quoteEl.style.transform = "scale(1)";
+            }, 250);
+        }
+
+        // 5. Automatic Welcome Salvo initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+            }, 600);
+        });
+    </script>
+</body>
+</html>
